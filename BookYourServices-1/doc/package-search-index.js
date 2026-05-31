@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.bookYouServices"},{"l":"com.bookYouServices.controller"},{"l":"com.bookYouServices.entities"},{"l":"com.bookYouServices.repository"},{"l":"com.bookYouServices.security"},{"l":"com.bookYouServices.service"},{"l":"customException"}];updateSearchResults();
