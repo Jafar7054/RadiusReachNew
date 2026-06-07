@@ -92,9 +92,21 @@ public class ServiceController {
      */
 	@PostMapping("/addService")
 	public String addService(HttpServletRequest request, Model model, Authentication authentication) {
-		OAuth2User oauth2User = (OAuth2User) authentication.getPrincipal();
-		String email = oauth2User.getAttribute("email");
+		
+		String email = null;
 		User user=null;
+		
+		if(authentication != null){
+			if(authentication.getPrincipal() instanceof OAuth2User){
+				OAuth2User oauth2User = (OAuth2User) authentication.getPrincipal();
+				email = oauth2User.getAttribute("email");
+			}
+			else if(authentication.getPrincipal() instanceof UserDetails){
+				user = (User) authentication.getPrincipal();
+				email = user.getEmail();
+			}
+		}
+		
 		try {
 			user = customUserDetailsService.findByEmail(email);
 			String name = request.getParameter("name");
