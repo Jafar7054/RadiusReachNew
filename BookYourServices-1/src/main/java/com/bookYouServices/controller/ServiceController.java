@@ -101,7 +101,7 @@ public class ServiceController {
 				OAuth2User oauth2User = (OAuth2User) authentication.getPrincipal();
 				email = oauth2User.getAttribute("email");
 			}
-			else if(authentication.getPrincipal() instanceof UserDetails){
+			else if(authentication.getPrincipal() instanceof User){
 				user = (User) authentication.getPrincipal();
 				email = user.getEmail();
 			}
